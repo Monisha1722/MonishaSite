@@ -1,0 +1,29 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/contact", label: "Contact" },
+];
+const { currentPath = "" } = Astro.props;
+---
+
+<header class="w-full bg-[#efece4]">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-gray-900">
+    <a href="/" class="text-2xl font-extrabold uppercase tracking-tight">Monisha Das</a>
+
+    <div class="flex gap-8 text-base">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class:list={[
+            "font-semibold tracking-wide hover:underline underline-offset-8",
+            currentPath === l.href && "underline",
+          ]}
+        >
+          {l.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

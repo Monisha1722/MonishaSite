@@ -1,0 +1,23 @@
+---
+const {
+  full = false,
+  padded = true,
+  divider = false,
+  className = "",
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    "w-full",
+    padded && "py-24",
+    divider && "border-t border-white/10",
+    className,
+  ]}
+>
+  <div class:list={[
+    full ? "w-full" : "mx-auto max-w-5xl px-4"
+  ]}>
+    <slot />
+  </div>
+</section>

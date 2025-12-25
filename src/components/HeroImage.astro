@@ -1,0 +1,25 @@
+---
+const {
+  image,
+  text,
+} = Astro.props;
+---
+
+<section class="relative h-[85vh] w-full">
+  <!-- Background image -->
+  <img
+    src={image}
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <!-- Text -->
+  <div class="relative z-10 flex h-full items-center justify-center px-4">
+    <h1 class="max-w-5xl text-center text-4xl md:text-6xl font-extrabold uppercase leading-tight tracking-tight text-white">
+      {text}
+    </h1>
+  </div>
+</section>
